@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+medfusion_ai/data/raw/
+medfusion_ai/data/cache/
+medfusion_ai/data/manifests/
+medfusion_ai/checkpoints/
+medfusion_ai/outputs/
+.DS_Store

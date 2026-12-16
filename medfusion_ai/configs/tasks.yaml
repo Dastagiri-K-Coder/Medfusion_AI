@@ -1,0 +1,68 @@
+defaults:
+  img_size: 224
+  clahe: true
+  backbone_a: densenet121
+  backbone_a_weights: radimagenet
+  backbone_b: efficientnet_b0
+  fusion_dim: 512
+  dropout: 0.3
+  batch_size: 32
+  stage1_epochs: 2
+  stage2_epochs: 6
+  lr_stage1: 0.001
+  lr_stage2: 0.0001
+  patience: 3
+  seed: 42
+
+tasks:
+  brain_tumor:
+    display_name: Brain Tumour
+    modality: MRI
+    dataset_slug: masoudnickparvar/brain-tumor-mri-dataset
+    classes: [glioma, meningioma, notumor, pituitary]
+    folder_map:
+      glioma: 0
+      meningioma: 1
+      notumor: 2
+      pituitary: 3
+
+  pneumonia:
+    display_name: Pneumonia
+    modality: X-Ray
+    dataset_slug: paultimothymooney/chest-xray-pneumonia
+    classes: [NORMAL, PNEUMONIA]
+    folder_map:
+      NORMAL: 0
+      PNEUMONIA: 1
+
+  bone_fracture:
+    display_name: Bone Fracture
+    modality: X-Ray
+    dataset_slug: bmadushanirodrigo/fracture-multi-region-x-ray-data
+    classes: [fractured, not fractured]
+    folder_map:
+      fractured: 0
+      not fractured: 1
+
+  knee_oa:
+    display_name: Knee Osteoarthritis
+    modality: X-Ray
+    dataset_slug: tommyngx/kneeoa
+    classes: [Grade 0, Grade 1, Grade 2, Grade 3, Grade 4]
+    folder_map:
+      "0": 0
+      "1": 1
+      "2": 2
+      "3": 3
+      "4": 4
+
+  kidney_stone:
+    display_name: Kidney Stone
+    modality: CT
+    dataset_slug: nazmul0087/ct-kidney-dataset-normal-cyst-tumor-and-stone
+    classes: [Cyst, Normal, Stone, Tumor]
+    folder_map:
+      Cyst: 0
+      Normal: 1
+      Stone: 2
+      Tumor: 3
