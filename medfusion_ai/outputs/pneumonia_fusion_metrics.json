@@ -1,0 +1,40 @@
+{
+  "task": "pneumonia",
+  "display_name": "Pneumonia",
+  "modality": "X-Ray",
+  "mode": "fusion",
+  "debug": false,
+  "best_val_f1": 0.9593617021276595,
+  "test_samples": 618,
+  "accuracy": 0.8656957928802589,
+  "macro_precision": 0.9016816516816517,
+  "macro_recall": 0.8238363703479983,
+  "macro_f1": 0.8438838213675917,
+  "weighted_precision": 0.8833359197436866,
+  "weighted_recall": 0.8656957928802589,
+  "weighted_f1": 0.8586139839475746,
+  "per_class": {
+    "NORMAL": {
+      "precision": 0.9743589743589743,
+      "recall": 0.658008658008658,
+      "f1": 0.7855297157622739,
+      "support": 231
+    },
+    "PNEUMONIA": {
+      "precision": 0.829004329004329,
+      "recall": 0.9896640826873385,
+      "f1": 0.9022379269729093,
+      "support": 387
+    }
+  },
+  "confusion_matrix": [
+    [
+      152,
+      79
+    ],
+    [
+      4,
+      383
+    ]
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "task": "brain_tumor",
+  "display_name": "Brain Tumour",
+  "modality": "MRI",
+  "mode": "fusion",
+  "debug": false,
+  "best_val_f1": 0.985273280162278,
+  "test_samples": 1584,
+  "accuracy": 0.9375,
+  "macro_precision": 0.9413264826652801,
+  "macro_recall": 0.9363135789048872,
+  "macro_f1": 0.9356050537363125,
+  "weighted_precision": 0.9409901734412085,
+  "weighted_recall": 0.9375,
+  "weighted_f1": 0.9360815829731783,
+  "per_class": {
+    "glioma": {
+      "precision": 0.9840764331210191,
+      "recall": 0.8005181347150259,
+      "f1": 0.8828571428571429,
+      "support": 386
+    },
+    "meningioma": {
+      "precision": 0.908433734939759,
+      "recall": 0.9472361809045227,
+      "f1": 0.9274292742927429,
+      "support": 398
+    },
+    "notumor": {
+      "precision": 0.8948545861297539,
+      "recall": 1.0,
+      "f1": 0.9445100354191264,
+      "support": 400
+    },
+    "pituitary": {
+      "precision": 0.9779411764705882,
+      "recall": 0.9975,
+      "f1": 0.9876237623762376,
+      "support": 400
+    }
+  },
+  "confusion_matrix": [
+    [
+      309,
+      38,
+      37,
+      2
+    ],
+    [
+      4,
+      377,
+      10,
+      7
+    ],
+    [
+      0,
+      0,
+      400,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      399
+    ]
+  ]
+}

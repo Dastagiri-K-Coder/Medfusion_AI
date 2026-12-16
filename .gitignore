@@ -5,7 +5,7 @@ medfusion_ai/data/raw/
 medfusion_ai/data/cache/
 medfusion_ai/data/manifests/
 medfusion_ai/checkpoints/
-medfusion_ai/outputs/
+medfusion_ai/outputs/*_debug*
 .DS_Store
 *.zip
 Results and Updated/
