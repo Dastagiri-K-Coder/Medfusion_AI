@@ -7,7 +7,6 @@
 [![PyTorch 2.5](https://img.shields.io/badge/PyTorch-2.5.1-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![timm](https://img.shields.io/badge/timm-1.0.11-blueviolet)](https://github.com/huggingface/pytorch-image-models)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Demo_App-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![Project ID](https://img.shields.io/badge/Project-27ECEBPB07-0F766E)](#team)
 
 **One unified, config-driven PyTorch pipeline across MRI, X-Ray, and CT imaging — combining RadImageNet DenseNet-121 and EfficientNet-B0 with gated deep feature fusion, Grad-CAM explainability, and an interactive Streamlit diagnostic demo.**
 
@@ -174,15 +173,3 @@ Disease_Detection/
     ├── data/samples/               # Curated test scans per task for offline demo
     └── outputs/                    # Test metrics JSONs, confusion matrices, training curves
 ```
-
----
-
-## 👥 Team
-
-**Course:** B.Tech ECE · Year IV · Sem VIII · Section B (`2026–2027`) · **Project ID:** `27ECEBPB07`
-
-| S.No | Name | Roll Number |
-|---|---|---|
-| 1 | **Naddimulla Thasil** | `24755A0442` |
-| 2 | **P. Sumanth** | `24755A0447` |
-| 3 | **K. Siva Prasad** | `24755A0429` |

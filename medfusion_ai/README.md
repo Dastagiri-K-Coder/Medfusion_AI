@@ -1,8 +1,5 @@
 # MedFusion AI — Multi-Modal Medical Image Classification
 
-**Project ID:** 27ECEBPB07 · B.Tech ECE IV-VIII-B · 2026–27  
-**Team:** Naddimulla Thasil (24755A0442), P. Sumanth (24755A0447), K. Siva Prasad (24755A0429)
-
 Config-driven PyTorch framework combining **RadImageNet DenseNet-121** (`backbone_a`) and **EfficientNet-B0** (`backbone_b`) via gated deep feature fusion across MRI, X-Ray, and CT scans, with Grad-CAM explainability and a Streamlit demo.
 
 > **Disclaimer:** Research and educational demo only — **not** for clinical diagnosis or medical use.
