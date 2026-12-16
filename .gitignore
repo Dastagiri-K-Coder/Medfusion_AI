@@ -7,3 +7,4 @@ medfusion_ai/data/manifests/
 medfusion_ai/checkpoints/
 medfusion_ai/outputs/
 .DS_Store
+*.zip
