@@ -92,7 +92,7 @@ tasks:
 
 ## 7. Training, evaluation, inference
 
-- AdamW, weighted cross-entropy, AMP on CUDA only. Stage 2 gets a new optimizer and cosine schedule. Early stop and keep the best checkpoint by val macro F1.
+- AdamW, weighted cross-entropy, FP32 (`use_amp = False`, avoiding T4 FP16 overflow with RadImageNet DenseNet-121). Stage 2 gets a new optimizer and cosine schedule. Early stop and keep the best checkpoint by val macro F1.
 - Files: `checkpoints/<task>_<mode>.pt`, plus `_debug` for debug runs. Outputs use the same stem: history CSV, metrics JSON (accuracy, macro/weighted P/R/F1, per class), confusion matrix PNG, training curves PNG.
 - Grad-CAM target: `backbone_a.features.norm5` (`backbone_b.bn2` for single_b). In fusion mode the heatmap explains only the DenseNet branch; say so in the report.
 - App: task selector, upload or sample image, preprocessed scan beside heatmap, prediction and probabilities, performance tab. Cache models with `st.cache_resource`.

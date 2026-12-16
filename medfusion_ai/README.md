@@ -83,18 +83,21 @@ streamlit run app.py -- --debug
 
 ---
 
-## 4. Results
+## 4. Results (Colab T4 GPU, FP32)
 
-| Task | Mode | Accuracy | Macro Precision | Macro Recall | Macro F1 | Status |
+| Task | Mode | Accuracy | Macro Precision | Macro Recall | Macro F1 | Best Val Macro F1 |
 |---|---|---|---|---|---|---|
-| `brain_tumor` (debug) | `fusion` | 0.5000 | 0.6932 | 0.5000 | 0.5137 | Verified (CPU debug) |
-| `brain_tumor` | `fusion` | — | — | — | — | Pending GPU run |
-| `pneumonia` | `fusion` | — | — | — | — | Pending GPU run |
-| `bone_fracture` | `fusion` | — | — | — | — | Pending GPU run |
-| `knee_oa` | `fusion` | — | — | — | — | Pending GPU run |
-| `kidney_stone` | `fusion` | — | — | — | — | Pending GPU run |
-| `brain_tumor` | `single_a` / `single_b` | — | — | — | — | Pending GPU ablation |
-| `pneumonia` | `single_a` / `single_b` | — | — | — | — | Pending GPU ablation |
+| `brain_tumor` | `fusion` | **0.9375** | **0.9413** | **0.9363** | **0.9356** | 0.9853 |
+| `brain_tumor` | `single_a` (RadImageNet DenseNet-121) | 0.5720 | 0.5557 | 0.5711 | 0.5518 | 0.6576 |
+| `brain_tumor` | `single_b` (EfficientNet-B0) | 0.9356 | 0.9404 | 0.9344 | 0.9338 | 0.9757 |
+| `pneumonia` | `fusion` | 0.8657 | 0.9017 | 0.8238 | 0.8439 | 0.9594 |
+| `pneumonia` | `single_a` (RadImageNet DenseNet-121) | 0.7848 | 0.7706 | 0.7784 | 0.7737 | 0.8003 |
+| `pneumonia` | `single_b` (EfficientNet-B0) | **0.9094** | **0.9244** | **0.8849** | **0.8990** | 0.9500 |
+| `bone_fracture` | `fusion` | 0.8942 | 0.9050 | 0.9035 | 0.8942 | 0.9922 |
+| `knee_oa` | `fusion` | 0.6298 | 0.6275 | 0.6696 | 0.6394 | 0.5978 |
+| `kidney_stone` | `fusion` | 0.9994 | 0.9988 | 0.9997 | 0.9992 | 1.0000 |
+
+- **Ablation Summary:** Dual-backbone `fusion` outperformed both single backbones on `brain_tumor` (`0.9356` vs `0.9338` / `0.5518` macro F1), whereas `single_b` (`EfficientNet-B0`, `0.8990`) outperformed `fusion` (`0.8439`) on `pneumonia`.
 
 ---
 

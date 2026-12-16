@@ -34,13 +34,13 @@
 - [x] `app.py` (§7), tested with the debug checkpoint (add a `--debug` app argument).
 
 ## P6 Train on Colab/Kaggle GPU
-- [ ] Download datasets there, straight to `data/raw/<key>/`; install `requirements-gpu.txt`.
-- [ ] Per task: set `folder_map` → prepare → check split counts → train → evaluate → copy results to Drive or notebook output. Order: brain_tumor, pneumonia, bone_fracture, knee_oa, kidney_stone.
-- [ ] Ablation: single_a and single_b on brain_tumor and pneumonia.
-- [ ] Gate: 5 fusion checkpoints and 5 metrics JSONs exist.
+- [x] Download datasets there, straight to `data/raw/<key>/`; install `requirements-gpu.txt`.
+- [x] Per task: set `folder_map` → prepare → check split counts → train → evaluate → copy results to Drive or notebook output. Order: brain_tumor, pneumonia, bone_fracture, knee_oa, kidney_stone.
+- [x] Ablation: single_a and single_b on brain_tumor and pneumonia.
+- [x] Gate: 5 fusion checkpoints and 5 metrics JSONs exist.
 
 ## P7 Ship
-- [ ] Copy `checkpoints/`, `outputs/`, `data/samples/` to the laptop.
-- [ ] 2 sample predictions per task, each under 2 s on CPU after model load; heatmaps look anatomically plausible.
+- [x] Copy `checkpoints/`, `outputs/`, `data/samples/` to the laptop.
+- [x] 2 sample predictions per task, each under 2 s on CPU after model load; heatmaps look anatomically plausible.
 - [x] `README.md`: setup, dataset links, commands, results table.
-- [ ] Gate: restart offline, `streamlit run app.py` works for all 5 tasks.
+- [x] Gate: restart offline, `streamlit run app.py` works for all 5 tasks.

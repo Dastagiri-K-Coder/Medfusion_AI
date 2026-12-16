@@ -86,7 +86,12 @@ def main() -> None:
                 with Image.open(uploaded) as img:
                     image_input = np.asarray(img)
         else:
-            sample_path = st.selectbox("Choose Sample", samples, format_func=lambda p: p.name)
+            sample_path = st.selectbox(
+                "Choose Sample",
+                samples,
+                format_func=lambda p: p.name,
+                key=f"sample_{selected_task}",
+            )
             if sample_path is not None:
                 with Image.open(sample_path) as img:
                     image_input = np.asarray(img)

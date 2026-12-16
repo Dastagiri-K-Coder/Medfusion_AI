@@ -40,7 +40,7 @@ def _run_epoch(
 ) -> dict[str, Any]:
     is_train = optimizer is not None
     model.train(is_train)
-    use_amp = device.type == "cuda"
+    use_amp = False
 
     total_loss = 0.0
     total_samples = 0
@@ -180,7 +180,7 @@ def run_training(
     pretrained = os.environ.get("MEDFUSION_PRETRAINED", "1") != "0"
     model = build_model(cfg, num_classes=len(cfg["classes"]), mode=mode, pretrained=pretrained).to(device)
     criterion = nn.CrossEntropyLoss(weight=class_weights.to(device))
-    scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
+    scaler = torch.amp.GradScaler("cuda", enabled=False)
 
     stem = artifact_stem(task, mode, debug=debug)
     ckpt_path = base_root / "checkpoints" / f"{stem}.pt"
