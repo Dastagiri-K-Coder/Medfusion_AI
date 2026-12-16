@@ -99,14 +99,14 @@ def main() -> None:
 
             col_scan, col_cam = st.columns(2)
             with col_scan:
-                st.image(result["preprocessed_image"], caption="Preprocessed Scan (CLAHE)", use_container_width=True)
+                st.image(result["preprocessed_image"], caption="Preprocessed Scan (CLAHE)", width="stretch")
             with col_cam:
                 cam_note = (
                     "Grad-CAM (DenseNet-121 branch)"
                     if mode == "fusion"
                     else f"Grad-CAM ({result['gradcam_target']})"
                 )
-                st.image(result["heatmap_overlay"], caption=cam_note, use_container_width=True)
+                st.image(result["heatmap_overlay"], caption=cam_note, width="stretch")
 
             m1, m2, m3 = st.columns(3)
             m1.metric("Prediction", result["predicted_class"])
@@ -131,15 +131,15 @@ def main() -> None:
 
             per_cls = pd.DataFrame.from_dict(metrics["per_class"], orient="index")
             st.subheader("Per-Class Metrics")
-            st.dataframe(per_cls, use_container_width=True)
+            st.dataframe(per_cls, width="stretch")
 
             cm_path = root / "outputs" / f"{stem}_cm.png"
             curves_path = root / "outputs" / f"{stem}_curves.png"
             p1, p2 = st.columns(2)
             if cm_path.exists():
-                p1.image(str(cm_path), caption="Confusion Matrix", use_container_width=True)
+                p1.image(str(cm_path), caption="Confusion Matrix", width="stretch")
             if curves_path.exists():
-                p2.image(str(curves_path), caption="Training Curves", use_container_width=True)
+                p2.image(str(curves_path), caption="Training Curves", width="stretch")
 
 
 if __name__ == "__main__":

@@ -126,12 +126,13 @@ def compute_class_weights(labels: list[int] | np.ndarray, num_classes: int) -> t
 
 def _stratified_cap(df: pd.DataFrame, max_rows: int, seed: int) -> pd.DataFrame:
     if len(df) <= max_rows:
-        return df
+        return df.reset_index(drop=True)
     frac = max_rows / float(len(df))
-    sampled = (
-        df.groupby("label_idx", group_keys=False)
-        .apply(lambda g: g.sample(n=max(1, int(round(len(g) * frac))), random_state=seed))
-    )
+    chunks = [
+        grp.sample(n=min(len(grp), max(1, int(round(len(grp) * frac)))), random_state=seed)
+        for _, grp in df.groupby("label_idx")
+    ]
+    sampled = pd.concat(chunks, ignore_index=True)
     if len(sampled) > max_rows:
         sampled = sampled.sample(n=max_rows, random_state=seed)
     return sampled.reset_index(drop=True)

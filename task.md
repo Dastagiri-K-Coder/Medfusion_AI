@@ -28,10 +28,10 @@
 - [x] `engine.py`, `infer.py` (§7).
 - [x] `train.py` and `evaluate.py`: `--task`, `--mode fusion|single_a|single_b`, `--debug` (stratified ≤100 images, 1 epoch per stage), `--root`.
 - [x] Gate: `python smoke.py e2e`: synthetic data in a temp root through prepare → train → evaluate → predict + Grad-CAM. No dataset download needed.
-- [ ] Download brain_tumor, set `folder_map`, prepare, run a debug train on real data.
+- [x] Download brain_tumor, set `folder_map`, prepare, run a debug train on real data.
 
 ## P5 App (build while P6 trains)
-- [ ] `app.py` (§7), tested with the debug checkpoint (add a `--debug` app argument).
+- [x] `app.py` (§7), tested with the debug checkpoint (add a `--debug` app argument).
 
 ## P6 Train on Colab/Kaggle GPU
 - [ ] Download datasets there, straight to `data/raw/<key>/`; install `requirements-gpu.txt`.
@@ -42,5 +42,5 @@
 ## P7 Ship
 - [ ] Copy `checkpoints/`, `outputs/`, `data/samples/` to the laptop.
 - [ ] 2 sample predictions per task, each under 2 s on CPU after model load; heatmaps look anatomically plausible.
-- [ ] `README.md`: setup, dataset links, commands, results table.
+- [x] `README.md`: setup, dataset links, commands, results table.
 - [ ] Gate: restart offline, `streamlit run app.py` works for all 5 tasks.

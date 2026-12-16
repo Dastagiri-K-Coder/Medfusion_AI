@@ -11,4 +11,5 @@ Pillow
 PyYAML
 tqdm
 streamlit
-huggingface_hub
+pyarrow<19
+huggingface_hub<1.0

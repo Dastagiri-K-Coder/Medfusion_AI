@@ -46,10 +46,10 @@ Pillow
 PyYAML
 tqdm
 streamlit
-huggingface_hub
+huggingface_hub<1.0
 ```
 
-`requirements-gpu.txt` (Colab/Kaggle): `timm==1.0.11`, `grad-cam==1.5.4`, and `huggingface_hub` only. Keep the preinstalled torch and NumPy.
+`requirements-gpu.txt` (Colab/Kaggle): `timm==1.0.11`, `grad-cam==1.5.4`, and `huggingface_hub<1.0` only. Keep the preinstalled torch and NumPy.
 
 ## 4. Config
 
@@ -82,7 +82,7 @@ tasks:
 
 ## 6. Model (`model.py`)
 
-- Backbones: `timm.create_model(name, pretrained=…, num_classes=0)`, stored directly as `backbone_a` (1024-d) and `backbone_b` (1280-d). When `backbone_a_weights: radimagenet`, initialize `backbone_a` (`densenet121`) with `Lab-Rasool/RadImageNet` (`DenseNet121.pt`) radiology weights via `huggingface_hub` (falling back to ImageNet if unavailable).
+- Backbones: `timm.create_model(name, pretrained=…, num_classes=0)`, stored directly as `backbone_a` (1024-d) and `backbone_b` (1280-d). When `backbone_a_weights: radimagenet`, initialize `backbone_a` (`densenet121`) with `Lab-Rasool/RadImageNet` (`DenseNet121.pt`) radiology weights via `huggingface_hub<1.0` (falling back to ImageNet if unavailable).
 - Fusion: LayerNorm each → concat (2304) → multiply by gate `Linear(2304,144)-ReLU-Linear(144,2304)-Sigmoid` → `Linear(2304,512)-BatchNorm1d-SiLU-Dropout` → `Linear(512,C)`.
 - `single_a` / `single_b`: build one backbone; LayerNorm → projection → head, no gate.
 - Stage 1: freeze backbones and keep them in `eval()` so BatchNorm statistics do not drift.
