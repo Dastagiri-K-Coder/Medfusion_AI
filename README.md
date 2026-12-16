@@ -113,12 +113,10 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Download Trained Checkpoints
-Download the pre-trained model archive from the **[GitHub Release (`v1.0`)](https://github.com/Dastagiri-K-Coder/Medfusion_AI/releases/tag/v1.0)** and extract into `medfusion_ai/checkpoints/`:
+### 2. Obtain Trained Checkpoints
+Place the trained `*.pt` weights (`brain_tumor_fusion.pt`, `pneumonia_fusion.pt`, `bone_fracture_fusion.pt`, `knee_oa_fusion.pt`, `kidney_stone_fusion.pt`) into `medfusion_ai/checkpoints/` — either by running [medfusion_ai/train_colab_kaggle.ipynb](medfusion_ai/train_colab_kaggle.ipynb) on a free Colab T4 GPU (`~30 min`) or extracting your `results_bundle.zip` into `medfusion_ai/`:
 ```bash
-# Example using GitHub CLI
-gh release download v1.0 -R Dastagiri-K-Coder/Medfusion_AI -p "checkpoints.tar.gz"
-tar -xzf checkpoints.tar.gz -C medfusion_ai/
+unzip results_bundle.zip -d medfusion_ai/
 ```
 
 ### 3. Launch the Streamlit App
