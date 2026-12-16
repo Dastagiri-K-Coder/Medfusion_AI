@@ -39,6 +39,8 @@ def predict_with_model(
     model: MedFusionNet,
     meta: dict[str, Any],
     device: torch.device | str | None = None,
+    target_class_idx: int | None = None,
+    cam_alpha: float = 0.5,
 ) -> dict[str, Any]:
     """Run deterministic preprocessing, classification, and Grad-CAM using a loaded model."""
     dev = torch.device(device) if device is not None else next(model.parameters()).device
@@ -60,6 +62,7 @@ def predict_with_model(
         probs = torch.softmax(logits, dim=1)[0].cpu().numpy()
 
     pred_idx = int(np.argmax(probs))
+    cam_idx = pred_idx if target_class_idx is None else int(target_class_idx)
     target_layers, target_name = _target_layer_for_mode(model)
 
     with torch.enable_grad():
@@ -67,16 +70,18 @@ def predict_with_model(
         with GradCAM(model=model, target_layers=target_layers) as cam:
             grayscale_cam = cam(
                 input_tensor=cam_input,
-                targets=[ClassifierOutputTarget(pred_idx)],
+                targets=[ClassifierOutputTarget(cam_idx)],
             )[0]
 
     rgb_float = preprocessed.astype(np.float32) / 255.0
-    heatmap_overlay = show_cam_on_image(rgb_float, grayscale_cam, use_rgb=True)
+    image_weight = float(np.clip(1.0 - cam_alpha, 0.1, 0.9))
+    heatmap_overlay = show_cam_on_image(rgb_float, grayscale_cam, use_rgb=True, image_weight=image_weight)
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
     return {
         "predicted_idx": pred_idx,
         "predicted_class": classes[pred_idx],
+        "cam_class": classes[cam_idx],
         "confidence": float(probs[pred_idx]),
         "probabilities": {cls_name: float(probs[i]) for i, cls_name in enumerate(classes)},
         "preprocessed_image": preprocessed,
